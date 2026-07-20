@@ -1,0 +1,6 @@
+POST http://localhost:3000/api/tarefas
+
+{
+"titulo": "Aprender a testar APIs",
+"descricao": "Usar o Thunder Client no VS Code"
+}

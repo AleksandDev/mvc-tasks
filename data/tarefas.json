@@ -1,0 +1,23 @@
+[
+  {
+    "id": 1,
+    "titulo": "Estudar padrão MVC com prof Flavio",
+    "descricao": "Ler o guia completo sobre Model-View-Controller",
+    "concluida": true,
+    "criada_em": "2024-01-15T00:00:00Z"
+  },
+  {
+    "id": 2,
+    "titulo": "Estudar padrão MVC com prof Flavio",
+    "descricao": "Ler o guia completo sobre Model-View-Controller",
+    "concluida": false,
+    "criadaEm": "2026-07-20T14:30:14.787Z"
+  },
+  {
+    "id": 3,
+    "titulo": "Aprender a testar APIs",
+    "descricao": "Usar o Thunder Client no VS Code",
+    "concluida": false,
+    "criadaEm": "2026-07-20T14:30:58.813Z"
+  }
+]

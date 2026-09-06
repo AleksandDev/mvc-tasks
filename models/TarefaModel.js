@@ -29,7 +29,7 @@ function criar(dados) {
         id: novoId,
         titulo: dados.titulo,
         descricao: dados.descricao || '',
-        concluida: false,
+        concluida: Boolean(dados.concluida),
         criadaEm: new Date().toISOString()
     };
     tarefas.push(novaTarefa);

@@ -36,7 +36,8 @@ function buscarTarefa(req, res) {
 
 function criarTarefa(req, res) {
     try {
-        const { titulo, descricao } = req.body; // Pega os dados do corpo da requisição
+        const titulo = typeof req.body.titulo === 'string' ? req.body.titulo.trim() : '';
+        const descricao = typeof req.body.descricao === 'string' ? req.body.descricao.trim() : '';
         // Validação: o título é obrigatório
         if (!titulo) {
             return res.status(400).json({
@@ -45,7 +46,7 @@ function criarTarefa(req, res) {
             });
         }
         const novaTarefa = TarefaModel.criar({
-            titulo: titulo.trim(), descricao: descricao || ''
+            titulo, descricao
         });
         res.status(201).json({
             sucesso: true,
@@ -62,7 +63,21 @@ function criarTarefa(req, res) {
 function atualizarTarefa(req, res) {
     try {
         const { id } = req.params;
-        const dados = req.body;
+        const titulo = typeof req.body.titulo === 'string' ? req.body.titulo.trim() : undefined;
+        const descricao = typeof req.body.descricao === 'string' ? req.body.descricao.trim() : undefined;
+        const dados = {};
+
+        if (titulo !== undefined) dados.titulo = titulo;
+        if (descricao !== undefined) dados.descricao = descricao;
+        if (typeof req.body.concluida === 'boolean') dados.concluida = req.body.concluida;
+
+        if (dados.titulo === '') {
+            return res.status(400).json({
+                sucesso: false,
+                mensagem: 'O campo "titulo" não pode ficar vazio'
+            });
+        }
+
         const tarefaAtualizada = TarefaModel.atualizar(id, dados);
         if (!tarefaAtualizada) {
             return res.status(404).json({
